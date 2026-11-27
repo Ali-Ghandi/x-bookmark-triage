@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X bookmark triage</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Bookmark triage</h1>
+      <p id="session" class="muted">Checking sign-in…</p>
+    </div>
+    <div class="top-actions" id="top-actions"></div>
+  </header>
+
+  <section id="signin" class="panel hidden">
+    <p>Sign in with your X account to load bookmarks. The app talks only to X and this computer. Tokens stay in the local <code>.data</code> folder.</p>
+    <p><a class="button" href="/login">Sign in with X</a></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="filters">
+      <label>Search <input id="search" type="search" placeholder="Text, @user, or id" autocomplete="off"></label>
+      <label>Topic
+        <select id="topic"><option value="">All topics</option></select>
+      </label>
+      <label>Author
+        <select id="author"><option value="">All authors</option></select>
+      </label>
+      <label>Show
+        <select id="status">
+          <option value="">All</option>
+          <option value="unread">Unread</option>
+          <option value="read">Read</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sort">
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+          <option value="likes">Most liked</option>
+        </select>
+      </label>
+      <button type="button" id="refresh">Refresh</button>
+    </div>
+    <p id="counts" class="muted"></p>
+    <p class="keys muted">Keys: <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>o</kbd> open · <kbd>r</kbd> read · <kbd>x</kbd> then <kbd>x</kbd> remove · <kbd>/</kbd> search</p>
+    <div id="list" class="list"></div>
+  </section>
+
+  <p id="toast" class="toast hidden" role="status"></p>
+  <script src="/static/app.js"></script>
+</body>
+</html>
